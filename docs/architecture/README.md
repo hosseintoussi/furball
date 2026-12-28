@@ -16,34 +16,29 @@ something, or who want to know what the program can do on their computer before 
 ## In one picture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph mac["Your Mac"]
-    app["Furball.app<br>(Swift)"]
-    lima["limactl<br>(Lima, in the app)"]
-    app -- starts, stops, runs commands --> lima
+    app["Furball.app, with Lima in it"]
   end
   subgraph vm["Virtual machine: Debian 13"]
-    x["Xtigervnc + i3<br>the screen and its windows"]
     deck["deck.py<br>Home, the bar, the dock"]
     ask["ask.py<br>requests and hooks"]
     claude["Claude Code<br>in tmux"]
-    dmcp["desktop_mcp.py<br>mouse, keyboard, windows"]
     amcp["assistant_mcp.py<br>calendar, lists, apps"]
-    data[("JSON and Markdown<br>files")]
-    apps["Chromium, LibreOffice,<br>WhatsApp, Slack, ..."]
-    deck -- hands over a request --> ask
+    dmcp["desktop_mcp.py<br>mouse, keys, windows"]
+    data[("JSON and<br>Markdown files")]
+    x["The screen: Xtigervnc and i3<br>with Chromium, LibreOffice, WhatsApp, ..."]
+    deck -- a request --> ask
     ask -- types it in --> claude
-    claude -- hooks report each step --> ask
-    ask -- state file --> deck
-    claude --> dmcp --> x
+    claude -. "hooks: each step, the answer" .-> ask
     claude --> amcp --> data
-    data --> deck
-    deck --> x
-    apps --> x
+    claude --> dmcp --> x
+    data -. shown by .-> deck
   end
-  lima -- SSH --> vm
-  app -- picture, mouse, keys --> x
-  claude -- HTTPS --> api["Anthropic"]
+  api["Anthropic"]
+  app -- "SSH: start, stop, files" --> deck
+  app -- "RFB: picture, mouse, keys" --> x
+  claude -- HTTPS --> api
 ```
 
 ## The idea
