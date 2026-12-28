@@ -34,7 +34,10 @@ def let_out(c):
         head += more
     to = ALLOWED.match(head)
     if not to:
-        c.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")
+        try:
+            c.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n")
+        except OSError:
+            pass  # it has hung up already
         return c.close()
     there = socket.create_connection((to[1].decode(), 443), 20)
     there.settimeout(None)
