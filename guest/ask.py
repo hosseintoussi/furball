@@ -52,6 +52,7 @@ GUIDES = pathlib.Path(__file__).resolve().parent / "guides"
 NO = re.compile(r"\s*(no\b|don.?t|cancel|stop|wait|later|not |non\b|nein|nicht|n\u00e3o|nao|nie\b|nej|nee\b|annul|abbrech|warte|espera|aspetta|attend|pas )", re.I)  # a no, in some languages
 YES = re.compile(r"\s*(yes|yep|yeah|ok\b|okay|sure|go ahead|go on|do it|send it|please do|fine|oui|d.accord|vas-y|allez|envoyez|envoie|ja\b|jawohl|klar|gerne|schick|s\u00ed\b|s\u00ec\b|si\b|vale|dale|adelante|va bene|certo|manda|invia|sim\b|pode|claro|envia)", re.I)  # a yes; anything else typed is never taken for one
 BUT = re.compile(r"\b(but|change|instead|except|first|only if|aber|ändere|erst|statt|mais|change[rz]?|plutôt|pero|cambia|antes|ma|però|prima|mas|muda|porém)\b", re.I)  # a yes with a condition is not one yet
+NOT = re.compile(r"\b(don.?t|do not|no|not|nothing|none|never|cancel|stop|wait|later|nicht|nichts|nein|kein\w*|abbrechen|warte|später|pas|non|rien|jamais|annule\w*|attend\w*|nada|nunca|cancela\w*|espera\w*|niente|annulla\w*|aspetta\w*|não|nao)\b", re.I)  # a yes with a no anywhere in it: they are asked again, which costs a click. The other way round it would cost them a message sent
 PANEL, TALK = "furball-claude", "furball-talk"
 SELECTED, FILES, ITEM = "\n\n<selected-text>\n", "\n\nFiles:\n", "\n\nAbout this "
 BLANK = {"flight": 0, "status": "", "question": "", "started": 0, "ended": 0, "events": [],
@@ -674,14 +675,14 @@ PLAIN = {"screenshot": "Looking at the screen", "zoom": "Looking closer", "click
 # Tools of connected accounts (mail, files, calendars) that reach other people or destroy something.
 READS = set("get list search find fetch read query view describe lookup retrieve check count show info whoami status".split())
 WRITES = set("send forward reply delete trash remove share publish post invite respond pay purchase buy book permission permissions create add update edit change move archive set "
-             "save write upload schedule assign complete close merge transition execute run start stop cancel submit make generate approve".split())
+             "save write upload schedule assign complete close merge transition execute run start stop cancel submit make generate approve checkout reserve confirm accept decline reject apply mark clear reset enable disable subscribe unsubscribe react".split())
 
 
 def only_reads(tool):
     """Whether a tool of a connected account does nothing but look. What can't be told counts as doing something."""
     name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", tool.split("__")[-1])
     parts = set(re.split(r"[^a-z0-9]+", name.lower()))
-    return bool(parts & READS) and not parts & WRITES
+    return bool(parts & READS) and not parts & WRITES and not re.search(r"check\W*_?(in|out)(_|\b)", name.lower())  # to check out is to buy
 
 
 def only_drafts(tool):
@@ -701,7 +702,7 @@ def agreed(answer, waiting):
         return False
     if answer in waiting.get("choices", []):
         return answer == yes
-    return len(answer) < 140 and "?" not in answer and bool(YES.match(answer)) and not NO.match(answer) and not BUT.search(answer)
+    return len(answer) < 140 and "?" not in answer and bool(YES.match(answer)) and not NO.match(answer) and not BUT.search(answer) and not NOT.search(answer)
 
 
 def use_up():

@@ -96,7 +96,7 @@ class Reading:
             elif end and not e.get("allday") and len(e.get("when", "")) != 10:
                 line += f"–{tell(end)}"
             if e.get("repeat"):
-                line += f", {e['repeat']}"
+                line += f", {T(e['repeat']) if ' – ' in line else e['repeat']}"  # the days of a span are in their language already
         if when and e["kind"] == "event" and len(e.get("when", "")) != 10 and not e["source"]:
             line = T(line) + ".  " + T(f"I’ll remind you at {tell(when - dt.timedelta(minutes=life.before(e)))}.")
         if e["kind"] == "watch":
@@ -211,7 +211,7 @@ class Reading:
             under = words(cr, title, x, y + high + 12, 20, "medium", width=card, lines=2)[1] - 24
             words(cr, note or path.suffix[1:].upper(), x, y + high + 38 + under, 17, alpha=SOFT, width=card, lines=1 if across > 3 else 2)
             under = lows[n // across]
-            made = on(dt.datetime.fromtimestamp(path.stat().st_mtime))
+            made = T(on(dt.datetime.fromtimestamp(path.stat().st_mtime)))
             sw = words(cr, self.sendings.get(send, "Save to my Mac"), 0, 0, 17, "medium", draw=False)[0]
             line = next((l for l in (path.suffix[1:].upper() + "  " + made, made) if words(cr, l, 0, 0, 16, "medium", draw=False)[0] + sw + 44 < card), "")  # beside the button, never under it
             words(cr, line, x, y + high + 64 + under, 16, "medium", alpha=SOFT)

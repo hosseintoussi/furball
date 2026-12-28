@@ -14,6 +14,8 @@ jobs:
       - run: pip install ruff==0.17.8
       - run: ruff check guest tests
       - run: python tests/clash.py guest/deck.py guest/face/*.py
+      - run: python -B -m unittest
+        working-directory: tests
       - run: bash -n furball app/build.sh sender/build.sh guest/setup.sh
 
   tools:  # Claude's tools for the screen, the calendar and the routines, on a real desktop like that in the virtual machine
@@ -50,6 +52,20 @@ jobs:
           chmod 644 /tmp/run.sh /tmp/end_to_end.py
           mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
           su claude -c 'dbus-run-session bash /tmp/run.sh'
+
+  screen:  # every page and every button, on made-up data
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install what the screen needs
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends tigervnc-standalone-server i3-wm libfaketime procps xprintidle x11-utils poppler-utils tzdata \
+            python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-i3ipc python3-xlib python3-pyphen python3-holidays librsvg2-common adwaita-icon-theme fonts-dejavu >/dev/null
+          mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+      - run: bash tests/screen.sh
 
   mac:
     runs-on: macos-latest

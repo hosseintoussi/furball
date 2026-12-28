@@ -81,6 +81,8 @@ def occurrences(item, start, end):
     first, _ = parse(item.get("when"))
     if not first:
         return
+    if item.get("since"):  # ticked off before: it still counts from the first day, or the 31st would stay the 28th after February
+        start, first = max(start, first), parse(item["since"])[0]
     repeat = item.get("repeat", "")
     until, _ = parse(item.get("until"))
     if until:
@@ -215,6 +217,8 @@ def update(id, **fields):
         item = next((i for i in d["items"] if i["id"] == id), None)
         if not item:
             raise ValueError(f"no item {id}")
+        if "when" in fields or "repeat" in fields:
+            item.pop("since", None)
         if "when" in fields:
             item.pop("fired", None)
             if item.get("end") and "end" not in fields:
@@ -240,6 +244,7 @@ def finish(id, at="", done=True):
                     after = parse(i["when"])[0] + dt.timedelta(minutes=1)
                     t = next(occurrences(i, after, dt.datetime.max), None)
                     if done and t:
+                        i.setdefault("since", i["when"])
                         i["when"] = (t.strftime("%Y-%m-%d") if len(i["when"]) == 10 else stamp(t))
                     else:
                         i["done"] = stamp(dt.datetime.now()) if done else ""

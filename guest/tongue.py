@@ -105,6 +105,8 @@ Drag to move|Glisser pour déplacer|Zum Verschieben ziehen|Arrastrar para mover|
 Put something next to it|Placer autre chose à côté|Etwas daneben öffnen|Poner algo al lado|Affianca qualcosa|Pôr algo ao lado
 Put it next to this|Placer à côté de cette fenêtre|Neben dieses Fenster|Poner junto a esta ventana|Affianca a questa finestra|Pôr ao lado desta janela
 One above the other|L’une au-dessus de l’autre|Übereinander|Una encima de otra|Una sopra l’altra|Uma por cima da outra
+{x} couldn’t be installed|{x} n’a pas pu être installé|{x} konnte nicht installiert werden|No se pudo instalar {x}|Non è stato possibile installare {x}|Não foi possível instalar {x}
+Ask me to try it another way.|Demandez-moi d’essayer autrement.|Bitten Sie mich, es anders zu versuchen.|Pídeme que lo intente de otra manera.|Chiedimi di provare in un altro modo.|Peça-me para tentar de outra forma.
 {x} is removed|{x} est retiré|{x} ist entfernt|{x} se ha quitado|{x} è stato rimosso|{x} foi removido
 Paused, because it needs it: {x}|En pause, car l’app est nécessaire : {x}|Pausiert, weil die App dafür nötig ist: {x}|En pausa, porque necesita la app: {x}|In pausa, perché serve l’app: {x}|Em pausa, porque precisa da app: {x}
 Same size|Même taille|Gleich groß|Mismo tamaño|Stessa dimensione|Mesmo tamanho
@@ -205,7 +207,7 @@ Change or ask about it|Modifier ou demander|Ändern oder fragen|Cambiar o pregun
 Change or add|Modifier ou ajouter|Ändern oder ergänzen|Cambiar o añadir|Modifica o aggiungi|Mudar ou adicionar
 Run it now|Lancer maintenant|Jetzt ausführen|Hacerlo ahora|Esegui ora|Fazer agora
 Delete|Supprimer|Löschen|Eliminar|Elimina|Eliminar
-What I know about you|Ce que je sais de vous|Was ich über Sie weiß|Lo que sé de ti|Cosa so di te|O que sei sobre si
+WHAT I KNOW ABOUT YOU|Ce que je sais de vous|Was ich über Sie weiß|Lo que sé de ti|Cosa so di te|O que sei sobre si
 Edit my notes|Modifier mes notes|Notizen bearbeiten|Editar mis notas|Modifica le note|Editar as notas
 Nothing noted yet. When you tell me something that will still matter next month, I note it here.|Rien de noté pour l’instant. Ce qui comptera encore le mois prochain, je le note ici.|Noch nichts notiert. Was nächsten Monat noch zählt, notiere ich hier.|Nada anotado aún. Lo que siga importando el mes que viene lo apunto aquí.|Ancora nessuna nota. Ciò che conterà anche il mese prossimo lo annoto qui.|Ainda nada anotado. O que ainda importar no próximo mês, anoto aqui.
 WHAT I DO ON MY OWN|Ce que je fais tout seul|Was ich von selbst tue|Lo que hago por mi cuenta|Cosa faccio da solo|O que faço sozinho
@@ -241,7 +243,7 @@ Drop it here|Déposez-le ici|Hier ablegen|Suéltalo aquí|Rilascialo qui|Largue-
 What shall I do with it?|Que dois-je en faire ?|Was soll ich damit machen?|¿Qué hago con él?|Cosa devo farne?|O que faço com ele?
 What shall I do with them?|Que dois-je en faire ?|Was soll ich damit machen?|¿Qué hago con ellos?|Cosa devo farne?|O que faço com eles?
 Take a look at this|Regardez ceci|Sehen Sie sich das an|Échale un vistazo a esto|Dai un’occhiata a questo|Veja isto
-Made for you|Fait pour vous|Für Sie erstellt|Hecho para ti|Fatto per te|Feito para si
+MADE FOR YOU|Fait pour vous|Für Sie erstellt|Hecho para ti|Fatto per te|Feito para si
 All files|Tous les fichiers|Alle Dateien|Todos los archivos|Tutti i file|Todos os ficheiros
 Lists that stay up to date by themselves: customers, orders, who has replied.|Des listes toujours à jour : clients, commandes, qui a répondu.|Listen, die von selbst aktuell bleiben: Kunden, Aufträge, wer geantwortet hat.|Listas que se mantienen al día: clientes, pedidos, quién respondió.|Liste sempre aggiornate: clienti, ordini, chi ha risposto.|Listas sempre em dia: clientes, encomendas, quem respondeu.
 Anything I make for you is kept here, ready to open. Ask for a letter, a spreadsheet or a plan.|Tout ce que je fais pour vous est gardé ici. Demandez une lettre, un tableau ou un plan.|Alles, was ich für Sie mache, liegt hier. Bitten Sie um einen Brief, eine Tabelle oder einen Plan.|Todo lo que hago para ti se guarda aquí. Pide una carta, una hoja de cálculo o un plan.|Tutto ciò che preparo per te resta qui. Chiedi una lettera, un foglio o un piano.|Tudo o que faço para si fica aqui. Peça uma carta, uma folha ou um plano.

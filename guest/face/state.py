@@ -315,7 +315,7 @@ class State:
                     own.add(name, where)
                     self.keep()
                 else:
-                    ask.notice(f"{name} couldn’t be installed", "Ask me to try it another way.", keep=True)
+                    ask.notice(T("{x} couldn’t be installed").replace("{x}", name), T("Ask me to try it another way."), keep=True)
                 self.home_area.queue_draw()
                 return False
             GLib.idle_add(done)

@@ -61,7 +61,8 @@ To remove everything, quit Furball and delete the app and the folder `~/.furball
 `./furball save` keeps a copy **with your sign-in in it**: never share that.
 
 ```sh
-python3 tests/clash.py guest/deck.py guest/face/*.py                              # names used twice
+./furball test                                                                    # after a change: the rules, the conversation, every page and button
+./furball test quick                                                              # the same without the screen, in seconds
 limactl shell furball /opt/furball/venv/bin/python - < tests/end_to_end.py        # the tools, in the virtual machine
 ```
 

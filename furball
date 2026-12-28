@@ -82,6 +82,24 @@ case "${1:-help}" in
             there=()
             for f; do there+=("$(vm sh -c 'n="$1"; t="$HOME/work/$n"; i=2; while [ -e "$t" ]; do t="$HOME/work/$i $n"; i=$((i+1)); done; cat > "$t" && printf %s "$t"' sh "$(basename -- "$f")" < "$f")"); done
             vm env DISPLAY=:1 ask --file "${there[@]}" ;;
+  test)     # "quick": the rules and the conversation, in seconds. Without it also every page and button, on displays of their own in the VM
+    failed=0; python=
+    for p in python3 python3.14 python3.13 python3.12 python3.11 python3.10 ~/.pyenv/versions/3.1[0-9]*/bin/python3; do
+      command -v "$p" >/dev/null && "$p" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null && { python=$p; break; }
+    done
+    [ -n "$python" ] || { echo "The tests need Python 3.10 or newer: brew install python" >&2; exit 1; }
+    if "$python" -m ruff --version >/dev/null 2>&1; then "$python" -m ruff check -q guest tests || failed=1; fi
+    "$python" tests/clash.py guest/deck.py guest/face/*.py || failed=1
+    (cd tests && "$python" -B -m unittest) || failed=1
+    if [ "${2:-}" != quick ]; then
+      if running; then
+        # a copy of its own: what is installed in the VM, and the user's screen, stay as they are
+        COPYFILE_DISABLE=1 tar cf - guest tests | vm bash -c 'd=$(mktemp -d); trap "rm -rf $d" EXIT; tar xf - -C "$d" 2>/dev/null; bash "$d/tests/screen.sh"' || failed=1
+      else
+        echo "Not tested: the pages. They need the virtual machine: ./furball start"; failed=1
+      fi
+    fi
+    [ $failed = 0 ] && echo "All good." || { echo "Something is wrong, see above."; exit 1; } ;;
   status)   limactl list "$VM"; running && vm df -h / ;;
   save)     # keep the current state as the clean copy
     if exists "$BASE"; then
@@ -103,6 +121,7 @@ case "${1:-help}" in
 ./furball claude         join the same conversation in this Mac terminal
 ./furball shell          open a terminal in the VM
 ./furball start | stop | status
+./furball test [quick]   after a change: check the rules, every page and every button
 ./furball kill           stop everything immediately
 ./furball save           keep the current state as the clean copy
 ./furball reset          return to the clean copy
