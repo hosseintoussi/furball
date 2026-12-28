@@ -106,7 +106,7 @@ def paper():
 paper()
 lay_out("day")
 import deck  # noqa: E402
-from gi.repository import Gdk, Gtk  # noqa: E402
+from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
 import tongue  # noqa: E402
 
@@ -185,10 +185,12 @@ def reset(scene, page, more):
     d.entry.get_buffer().set_text("")
     d.ticked, d.shift, d.whole, d.slid, d.month, d.trail, d.given, d.sent, d.drag, d.moved, d.installing, d.sendings = {}, None, None, {}, None, [], [], 0, None, ("", 0), set(), {}
     if getattr(d.home_drop, "armed", False):
+        GLib.source_remove(d.home_drop.armed)  # or it goes off in the middle of a later click
         d.home_drop.armed = False
         d.home_drop.set_label(tongue.T("Remove"))
     d.greets = None
     if getattr(d.home_copy, "busy", False):
+        GLib.source_remove(d.home_copy.busy)
         d.home_copy.busy = False
         d.home_copy.set_label(tongue.T("Copy"))
     d.unread, d.hands, d.kept, d.stamp, d.first, d.hover, d.spot, d.attachment, d.mode, d.carded = set(), {}, None, -1, True, None, None, "", "", None

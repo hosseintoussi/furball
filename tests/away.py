@@ -81,8 +81,8 @@ class Away(unittest.TestCase):
     def hook(self, event, me="claude", **fields):
         """What Claude Code tells of its work, as it would come in. Returns what Furball answers."""
         said = io.StringIO()
-        with mock.patch.object(self.ask, "ME", me), mock.patch("sys.stdin", io.StringIO(json.dumps({"hook_event_name": event, "session_id": me + "-1", **fields}))), contextlib.redirect_stdout(said):
-            self.ask.hook()
+        with mock.patch.object(self.ask, "ME", me), contextlib.redirect_stdout(said):
+            self.ask.hook({"hook_event_name": event, "session_id": me + "-1", **fields})
         try:
             return json.loads(said.getvalue() or "{}")
         except ValueError:

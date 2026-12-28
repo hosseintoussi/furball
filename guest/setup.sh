@@ -183,7 +183,8 @@ jq '.permissions.defaultMode="bypassPermissions" | .permissions.disableAutoMode=
   | .autoCompactWindow=150000 | .promptSuggestionEnabled=false | .awaySummaryEnabled=false
   | del(.statusLine) | .disableBundledSkills=true | .syncClaudeAiSkills=false
   | ([{hooks:[{type:"command",command:"/usr/local/bin/ask --hook"}]}]) as $h
-  | .hooks.SessionStart=$h | .hooks.UserPromptSubmit=$h | .hooks.PreToolUse=$h | .hooks.Stop=$h | .hooks.Notification=$h | .hooks.PreCompact=$h | .hooks.PostCompact=$h' \
+  | ([{hooks:[{type:"command",command:"/usr/local/bin/ask --hook || exit 2",timeout:60,onFailure:"block"}]}]) as $guard  # if the guard cannot start or hangs, no tool runs
+  | .hooks.SessionStart=$h | .hooks.UserPromptSubmit=$h | .hooks.PreToolUse=$guard | .hooks.Stop=$h | .hooks.Notification=$h | .hooks.PreCompact=$h | .hooks.PostCompact=$h' \
   ~/.claude/settings.json > ~/.claude/settings.tmp && mv ~/.claude/settings.tmp ~/.claude/settings.json
 claude mcp remove -s user desktop >/dev/null 2>&1 || true
 claude mcp remove -s user browser >/dev/null 2>&1 || true

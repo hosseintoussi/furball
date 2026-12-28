@@ -35,8 +35,10 @@ How a yes is recognised is described in [A request](requests.md#a-yes).
 
 On the screen a click is a click: the program can't tell "send" from "open". So don't sign in to anything where a mistake would be serious.
 
-**Limits of the check.** It goes by the names of the tools. A tool with a harmless name that does something else would pass. And if the hook itself crashed, Claude Code would go on with the call. The small Claude
-of the watches is stricter: there, any failure of the check blocks the tool.
+**Limits of the check.** It goes by the names of the tools. A tool with a harmless name that does something else would pass.
+
+**If the check itself fails**, a tool that needs a yes is blocked (`safely()` in `ask.py`), and if the program can't start or hangs, every tool is
+(`|| exit 2` and `onFailure` in `setup.sh`). Without that, Claude Code would go on: for a hook, only exit code 2 means stop.
 
 ## Text from outside
 Messages, pages, files and notifications can hold sentences meant for Claude. Against that:

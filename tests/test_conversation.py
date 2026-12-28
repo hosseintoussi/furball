@@ -1,5 +1,8 @@
 """What becomes of a request on its way to Claude and back, with a stand-in for Claude: nothing gets lost, nothing is done twice, and no question disappears."""
+import contextlib
+import io
 import json
+import pathlib
 import re
 import subprocess
 from unittest import mock
@@ -302,3 +305,29 @@ class Conversation(Away):
         self.assertEqual(again, {})
         self.hook("PostCompact")  # after a summary it has forgotten it
         self.assertTrue(self.hook("PreToolUse", tool_name="mcp__assistant__title", tool_input={"needs": ["calendar"]}))
+
+
+class BrokenGuard(Away):
+    """When the guard itself fails, what would need a yes is not done."""
+    def ends(self, said):
+        with mock.patch.object(self.ask, "read_state", side_effect=RuntimeError("broken")), mock.patch("sys.stdin", io.StringIO(said)), contextlib.redirect_stderr(io.StringIO()):
+            try:
+                self.ask.safely()
+            except SystemExit as end:
+                return end.code
+        return 0
+
+    def test_sending_is_blocked(self):
+        self.assertEqual(self.ends(json.dumps({"hook_event_name": "PreToolUse", "tool_name": "mcp__gmail__send_email"})), 2)
+
+    def test_what_can_not_be_read_is_blocked(self):
+        self.assertEqual(self.ends("{"), 2)
+
+    def test_the_rest_goes_on(self):
+        for e in ({"hook_event_name": "PreToolUse", "tool_name": "mcp__gmail__search_threads"}, {"hook_event_name": "PreToolUse", "tool_name": "Read"}, {"hook_event_name": "Stop"}):
+            self.assertEqual(self.ends(json.dumps(e)), 0, e)
+
+    def test_nothing_runs_when_it_does_not_even_start(self):
+        setup = (pathlib.Path(self.ask.__file__).parent / "setup.sh").read_text()
+        self.assertIn('ask --hook || exit 2",timeout:60,onFailure:"block"}]}]) as $guard', setup)
+        self.assertIn(".hooks.PreToolUse=$guard", setup)

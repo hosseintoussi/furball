@@ -295,7 +295,6 @@ class Home:
         word = button.get_label()
         if getattr(button, "armed", False):
             return act()
-        button.armed = True
         button.set_size_request(button.get_allocated_width(), -1)  # nothing beside it moves
         button.set_label(T("Sure?"))
 
@@ -303,7 +302,7 @@ class Home:
             button.armed = False
             button.set_label(word)
             return False
-        GLib.timeout_add(8000, back)
+        button.armed = GLib.timeout_add(8000, back)
 
     @staticmethod
     def papers(item):

@@ -347,14 +347,13 @@ class Pieces:
         Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(plain("\n\n\n".join(drafts) or reply), -1)
         before = button.get_label()
         if not getattr(button, "busy", False):
-            button.busy = True
             button.set_label(T("Copied" if not drafts else "Draft copied" if len(drafts) == 1 else f"{len(drafts)} drafts copied"))
 
             def back():
                 button.busy = False
                 button.set_label(before)
                 return False
-            GLib.timeout_add(4000, back)
+            button.busy = GLib.timeout_add(4000, back)
 
     def answer(self):
         """The latest answer, with the question Claude is waiting on, which may hold a draft to approve."""

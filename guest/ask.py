@@ -28,6 +28,7 @@ import signal
 import subprocess
 import sys
 import time
+import traceback
 import urllib.parse
 import uuid
 
@@ -719,11 +720,27 @@ def held(tool):
             and not only_reads(tool) and not only_drafts(tool))
 
 
-def hook():
+def safely():
+    """The hook, where a fault must not open a door: Claude Code goes on with a tool when its hook merely fails, and stops only at exit code 2 (see setup.sh for a fault before this)."""
+    said = sys.stdin.read()
+    try:
+        hook(json.loads(said))
+    except Exception:
+        traceback.print_exc()
+        try:
+            e = json.loads(said)
+            harmless = e.get("hook_event_name") != "PreToolUse" or not held(e["tool_name"])
+        except Exception:
+            harmless = False
+        if not harmless:
+            print("Whether the user has approved this could not be checked, so it was not done. Tell them, and don't look for another way.", file=sys.stderr)
+            sys.exit(2)
+
+
+def hook(e):
     # Other Claude sessions share these settings; only the resident one drives the desktop.
     if os.environ.get("FURBALL_AGENT") not in ("1", "routine"):
         return
-    e = json.load(sys.stdin)
     event, now, session = e.get("hook_event_name"), time.time(), e.get("session_id", "")
     if event == "SessionStart":
         if ME == ASIDE:
@@ -891,7 +908,7 @@ def main():
             way = tiling.paths()
             if way and way[-1].get("window") and role(way[-1]) != TALK:
                 {"flip": tiling.flip, "even": tiling.even, "away": tiling.away, "close": apps.close}[move](way[-1]["id"])
-        case ["--hook"]: hook()
+        case ["--hook"]: safely()
         case ["--heard", program, title, text]:
             import apps
             apps.hear(program, title, text)
