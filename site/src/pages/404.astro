@@ -1,0 +1,13 @@
+---
+import Page from "../layouts/Page.astro";
+---
+<Page title="Page not found, Furball" description="This page doesn’t exist.">
+  <main>
+    <h1>There’s no page here</h1>
+    <p>The address may have a typo. Everything about Furball is on <a href="/">the first page</a>.</p>
+  </main>
+</Page>
+<style>
+  main { display: grid; align-content: center; gap: 1rem; min-height: 100svh; padding: 2rem var(--side); }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; }
+</style>

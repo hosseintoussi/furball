@@ -1,0 +1,44 @@
+:root {
+  --ink: #1a2133;
+  --paper: #fffdf9;
+  --lake: #1d5468;
+  --deep: #113644;
+  --rust: #af451e;
+  --amber: #f3b562;
+  --moss: #4b5d3b;
+  --display: "Bricolage Grotesque Variable", sans-serif;
+  --text: "Hanken Grotesk Variable", sans-serif;
+  --side: clamp(1.25rem, 6vw, 6.75rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--lake);
+  color: var(--paper);
+  font: 400 1.1875rem/1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1.04; letter-spacing: -0.025em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.35rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: #2b3550; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

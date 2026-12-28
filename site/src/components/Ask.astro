@@ -1,0 +1,158 @@
+---
+import { Image } from "astro:assets";
+import icon from "../../../docs/furball.png";
+
+const jobs = [
+  {
+    ask: "Answer Ana about Saturday",
+    steps: ["Opening WhatsApp", "Reading Ana’s message", "Typing your answer"],
+    result: "Your message to Ana is typed in WhatsApp, ready to go.",
+    quote: "Saturday at 10 works. I’ll bring the cake!",
+    yes: "Send it",
+    then: "Your message went out to Ana.",
+  },
+  {
+    ask: "Plan dinners and a shopping list",
+    steps: ["Looking at your week", "Choosing five dinners", "Writing the list"],
+    result: "Five dinners are planned, and your shopping list has 14 things.",
+    quote: "Thursday is something quick, because you’re home late.",
+  },
+  {
+    ask: "Watch the price of this bike",
+    steps: ["Opening the shop’s page", "Reading the price", "Setting up a daily look"],
+    result: "The bike costs €649 today. I’ll tell you when it drops.",
+    quote: "I look once a day, and you can pause that under Routines.",
+  },
+];
+---
+<div class="ask" data-jobs={JSON.stringify(jobs)}>
+  <div class="over">
+    <div class="answer" hidden>
+    <p class="result"></p>
+    <blockquote></blockquote>
+    <div class="acts"><button type="button" class="yes"></button><button type="button" class="again">Try another</button></div>
+  </div>
+  <ul class="try">
+    {jobs.map((j, n) => <li><button type="button" data-n={n}>{j.ask}</button></li>)}
+  </ul>
+  </div>
+  <div class="bar">
+    <Image src={icon} alt="" width={96} class="face" />
+    <p class="line" aria-live="polite">Pick something for Furball to do</p>
+    <button type="button" class="stop" hidden>Stop</button>
+  </div>
+  <p class="note">These three are made-up examples. The real Furball does it in real apps.</p>
+</div>
+
+<style>
+  .ask { position: relative; width: min(48rem, 100%); margin-inline: auto; color: var(--ink); }
+  .over { position: relative; }
+  .answer:not([hidden]) + .try { visibility: hidden; }
+  .try { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 0; margin-bottom: 0.85rem; list-style: none; }
+  .try button, .acts button, .stop {
+    padding: 0.45rem 1rem;
+    border: 0;
+    border-radius: 99px;
+    background: rgb(255 253 249 / 0.82);
+    font-size: 1rem;
+    font-weight: 550;
+  }
+  .try button:hover { background: var(--paper); }
+  .try button:disabled { opacity: 0.55; cursor: default; }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 4.4rem;
+    padding: 0.6rem 1.1rem 0.6rem 0.9rem;
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background: var(--paper);
+    box-shadow: 0 0.6rem 2rem rgb(12 30 44 / 0.22);
+  }
+  .face { width: 2.9rem; height: 2.9rem; }
+  .line { flex: 1; font-size: 1.1875rem; line-height: 1.25; }
+  .ask.is-working .bar { border-color: #c2450b; }
+  .ask.is-working .line { color: #a33a08; font-weight: 600; }
+  .stop { background: #f6dfcf; color: #8a3007; }
+  .note { margin-top: 0.7rem; text-align: center; font-size: 0.9375rem; color: var(--paper); }
+  .answer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: min(29rem, 100%);
+    padding: 1.4rem 1.6rem 1.5rem;
+    border-radius: 1.6rem;
+    background: var(--amber);
+    box-shadow: 0 0.8rem 2.6rem rgb(12 30 44 / 0.3);
+    transform-origin: 20% 100%;
+    animation: rise 0.32s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .result { font: 600 1.5rem/1.18 var(--display); letter-spacing: -0.01em; }
+  blockquote { margin-top: 0.7rem; font-size: 1.0625rem; line-height: 1.4; }
+  .acts { display: flex; gap: 0.5rem; margin-top: 1.1rem; }
+  .acts .yes { background: #2a2118; color: var(--amber); }
+  .acts .again { background: rgb(42 33 24 / 0.14); }
+  @keyframes rise { from { transform: translateY(1rem) scale(0.96); opacity: 0; } }
+  @media (max-width: 800px) {
+    .try button { font-size: 0.9375rem; }
+    .answer { padding: 1.15rem 1.25rem 1.25rem; }
+    .result { font-size: 1.3rem; }
+  }
+</style>
+
+<script>
+  type Job = { ask: string; steps: string[]; result: string; quote: string; yes?: string; then?: string };
+  const box = document.querySelector<HTMLElement>(".ask")!;
+  const jobs: Job[] = JSON.parse(box.dataset.jobs!);
+  const at = <T extends HTMLElement>(s: string) => box.querySelector<T>(s)!;
+  const line = at(".line"), answer = at(".answer"), yes = at<HTMLButtonElement>(".yes"), stop = at(".stop");
+  const start = line.textContent!, tries = [...box.querySelectorAll<HTMLButtonElement>(".try button")];
+  const tell = (detail: string) => document.dispatchEvent(new CustomEvent("furball", { detail }));
+  let timer = 0, job: Job;
+
+  const working = (on: boolean) => {
+    box.classList.toggle("is-working", on);
+    stop.hidden = !on;
+    tries.forEach((b) => (b.disabled = on));
+  };
+  const reset = () => {
+    clearTimeout(timer);
+    working(false);
+    answer.hidden = true;
+    line.textContent = start;
+    tell("rest");
+  };
+  const step = (n: number) => {
+    if (n < job.steps.length) {
+      line.textContent = job.steps[n];
+      timer = window.setTimeout(step, 1300, n + 1);
+      return;
+    }
+    working(false);
+    line.textContent = "Ready for you";
+    at(".result").textContent = job.result;
+    at("blockquote").textContent = job.quote;
+    at("blockquote").hidden = false;
+    yes.hidden = !job.yes;
+    yes.textContent = job.yes ?? "";
+    answer.hidden = false;
+    tell("done");
+  };
+  tries.forEach((b) => b.addEventListener("click", () => {
+    reset();
+    job = jobs[Number(b.dataset.n)];
+    working(true);
+    tell("work");
+    step(0);
+  }));
+  yes.addEventListener("click", () => {
+    at(".result").textContent = job.then!;
+    at("blockquote").hidden = true;
+    yes.hidden = true;
+    at(".again").focus();
+    tell("done");
+  });
+  stop.addEventListener("click", () => { reset(); tries[0].focus(); });
+  at(".again").addEventListener("click", () => { reset(); tries[0].focus(); });
+</script>

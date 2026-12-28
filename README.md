@@ -1,4 +1,4 @@
-<p align="center"><img src="guest/sky/furball.png" width="128" alt=""></p>
+<p align="center"><img src="docs/furball.png" width="160" alt="Furball, a round ball of golden fur with two big eyes"></p>
 <h1 align="center">Furball</h1>
 
 <p align="center">A personal assistant with a computer of its own, powered by Claude.</p>
@@ -54,6 +54,7 @@ To remove everything, quit Furball and delete the app and the folder `~/.furball
 | `guest/assistant_mcp.py`, `guest/assistant.py` | Its tools for calendar, lists, routines and apps, and where these are kept |
 | `guest/CLAUDE.md`, `guest/guides/` | What Claude is told about its job |
 | `guest/tongue.py` | The interface in English, French, German, Spanish, Italian and Portuguese |
+| `site/` | The website, [furball.computer](https://furball.computer), made with Astro: `npm install`, then `npm run dev` |
 | `sender/` | Mac notifications when you use `./furball` without the app |
 
 `./furball` runs the same computer without the app: `./furball build` creates it or applies your changes in `guest/`, and `./furball open` shows it.

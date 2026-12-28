@@ -20,3 +20,8 @@ sender/Furball.app/
 *.p12
 *.key
 .claude/
+
+# The website
+site/node_modules/
+site/dist/
+site/.astro/

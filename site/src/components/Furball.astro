@@ -1,0 +1,114 @@
+---
+import { Image } from "astro:assets";
+import fur from "../assets/furball.png";
+// The eye is drawn as in the app: a fixed socket, and a pupil that moves inside it
+const eyes = [233, 467];
+---
+<button class="furball" type="button" aria-label="Pet Furball">
+  <span class="above">
+    <Image src={fur} alt="" widths={[360, 700]} sizes="(max-width: 800px) 70vw, 34vw" loading="eager" fetchpriority="high" />
+    <svg viewBox="0 0 700 700" aria-hidden="true">
+      {eyes.map((x) => (
+        <g class="eye" style={`transform-origin:${x}px 352px`}>
+          <ellipse cx={x} cy="352" rx="84" ry="105" fill="#9a5f35" opacity=".85" />
+          <ellipse cx={x} cy="352" rx="78" ry="99" fill="#fffaf3" />
+          <g class="pupil">
+            <ellipse cx={x} cy="352" rx="60" ry="78" fill="#1a110e" />
+            <circle cx={x + 20} cy="322" r="19" fill="#fff" />
+            <circle cx={x - 20} cy="386" r="8" fill="#fff" opacity=".7" />
+          </g>
+        </g>
+      ))}
+      <g class="glad" fill="none" stroke="#1a110e" stroke-width="20" stroke-linecap="round">
+        {eyes.map((x) => <path d={`M${x - 62} 376 Q${x} 290 ${x + 62} 376`} />)}
+      </g>
+    </svg>
+  </span>
+  <span class="below" aria-hidden="true"><Image src={fur} alt="" width={360} loading="eager" /></span>
+</button>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="ripple" x="-10%" width="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="4" />
+    <feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+
+<style>
+  .furball {
+    --size: 30rem;
+    position: relative;
+    display: block;
+    width: var(--size);
+    height: calc(var(--size) * 0.9); /* the rest is under water */
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .furball:focus-visible { border-radius: 50%; }
+  .above { position: absolute; inset: 0 0 0; overflow: hidden; overflow: clip; overflow-clip-margin: 0; }
+  .above :global(img), .above svg { position: absolute; top: 0; left: 0; width: var(--size); height: var(--size); }
+  .above, .below { animation: float 7s ease-in-out infinite; }
+  .above > * { transform-origin: 50% 90%; transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+  .furball:active .above > * { transform: scale(1.06, 0.9); }
+  .below {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: var(--size);
+    height: calc(var(--size) * 0.5);
+    overflow: hidden;
+    opacity: 0.5;
+    filter: url(#ripple) blur(1.5px);
+    -webkit-mask-image: linear-gradient(#000, transparent 85%);
+    mask-image: linear-gradient(#000, transparent 85%);
+    pointer-events: none;
+  }
+  .below :global(img) { position: absolute; top: calc(var(--size) * -0.1); left: 0; width: var(--size); height: var(--size); transform: scaleY(-1); }
+  .eye { animation: blink 5.5s infinite; }
+  .pupil { transform: translate(calc(var(--x, 0) * 15px), calc(var(--y, 0) * 18px)); transition: transform 0.12s linear; }
+  .glad { opacity: 0; }
+  .furball.is-glad .eye { opacity: 0; }
+  .furball.is-glad .glad { opacity: 1; }
+  @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.05); } }
+  @keyframes float { 50% { transform: translateY(5px); } }
+</style>
+
+<script>
+  const ball = document.querySelector<HTMLButtonElement>(".furball")!;
+  const look = (x: number, y: number) => {
+    ball.style.setProperty("--x", x.toFixed(3));
+    ball.style.setProperty("--y", y.toFixed(3));
+  };
+  let busy = false;
+  addEventListener("pointermove", (e) => {
+    if (busy) return;
+    const b = ball.getBoundingClientRect();
+    const x = e.clientX - (b.left + b.width / 2), y = e.clientY - (b.top + b.height * 0.55);
+    const far = Math.hypot(x, y) || 1, much = Math.min(1, far / 260);
+    look((x / far) * much, (y / far) * much);
+  }, { passive: true });
+
+  let glad = 0;
+  const smile = (ms: number) => {
+    ball.classList.add("is-glad");
+    clearTimeout(glad);
+    glad = window.setTimeout(() => ball.classList.remove("is-glad"), ms);
+  };
+  ball.addEventListener("click", () => smile(900));
+
+  // While it works it looks at its work, line by line
+  let reading = 0;
+  document.addEventListener("furball", (e) => {
+    const doing = (e as CustomEvent<string>).detail;
+    clearInterval(reading);
+    busy = doing === "work";
+    if (busy) {
+      let n = 0;
+      look(-0.9, 0.7);
+      reading = window.setInterval(() => look(-0.95 + (n++ % 4) * 0.28, 0.75), 260);
+    }
+    if (doing === "done") { look(0, 0); smile(1300); }
+  });
+</script>
