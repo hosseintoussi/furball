@@ -57,6 +57,8 @@ To remove everything, quit Furball and delete the app and the folder `~/.furball
 | `site/` | The website, [furball.computer](https://furball.computer), made with Astro: `npm install`, then `npm run dev` |
 | `sender/` | Mac notifications when you use `./furball` without the app |
 
+**[How it works](docs/architecture/README.md)** describes the parts and how they talk to each other, what [keeps it safe and what does not](docs/architecture/security.md), and how to [change it](docs/architecture/development.md).
+
 `./furball` runs the same computer without the app: `./furball build` creates it or applies your changes in `guest/`, and `./furball open` shows it.
 `./furball save` keeps a copy **with your sign-in in it**: never share that.
 
