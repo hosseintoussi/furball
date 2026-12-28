@@ -27,7 +27,7 @@ Furball is an experiment, and it acts by itself. Please know this first:
 - **It uses your Claude plan**, also for routines that run while you are away.
 
 ## Install
-You need a Mac with an Apple chip, macOS 13 or later, about 8 GB of free space and a Claude account. There is no ready-made download yet, so you build
+You need a Mac with an Apple chip, macOS 13 or later, about 8 GB of free space and a Claude account. There is no ready-made download, so you build
 the app yourself, with Apple's command line tools (`xcode-select --install`) and [Homebrew](https://brew.sh):
 
 ```sh

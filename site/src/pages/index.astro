@@ -3,6 +3,7 @@ import { getImage, Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
 import Furball from "../components/Furball.astro";
 import Ask from "../components/Ask.astro";
+import Film from "../components/Film.astro";
 import home from "../../../docs/home.png";
 import dawn from "../../../guest/sky/dawn-clear.jpg";
 import day from "../../../guest/sky/day-clear.jpg";
@@ -31,13 +32,21 @@ cd furball
     <div class="say">
       <h1>An assistant with a computer of its own</h1>
       <p>Furball works in real apps, with a mouse and keyboard, on a small computer that runs in a window on your Mac. Watch it, or get on with your day.</p>
-      <a class="button" href="#get">Get Furball</a>
+      <p class="ways"><a class="button" href="#get">Get Furball</a> <a href="#film">Watch it work</a></p>
     </div>
     <div class="shore"><Furball /></div>
     <div class="deck"><Ask /></div>
   </header>
 
   <main>
+    <section class="screen" id="film">
+      <div>
+        <h2>Watch it plan a Saturday</h2>
+        <p>This is the real Furball at work, filmed in one go. It needed about three minutes. The waiting is cut or sped up, and Ana and her chat app are made up.</p>
+      </div>
+      <Film />
+    </section>
+
     <section class="screen">
       <div>
         <h2>It has its own screen, so it leaves yours alone</h2>
@@ -54,10 +63,14 @@ cd furball
           <p>WhatsApp, Slack, Notion, your mail: add an app and sign in once, yourself. From then on Furball uses it the way you would. It is told to show you every message before it goes out.</p>
         </article>
         <article class="amber">
+          <h3>Search the web</h3>
+          <p>Furball has a browser of its own. It opens pages, compares and checks, and you can look over its shoulder. In the answer it links to what it found.</p>
+        </article>
+        <article class="moss">
           <h3>Days and lists</h3>
           <p>Say “dentist on Tuesday at 3” and it’s in the calendar. Lists are there to tick off.</p>
         </article>
-        <article class="moss">
+        <article class="lake">
           <h3>Letters, tables, papers</h3>
           <p>Ask for a price list or a cover letter. Print it, share it, or save it to your Mac.</p>
         </article>
@@ -81,7 +94,7 @@ cd furball
     <section class="get" id="get">
       <div>
         <h2>Get Furball</h2>
-        <p>It’s an experiment, free and open source. There is no ready-made download yet, so you build the app yourself, with a few commands in Terminal.</p>
+        <p>It’s an experiment, free and open source. There is no ready-made download, so you build the app yourself, with a few commands in Terminal.</p>
         <p>You need a Mac with an Apple chip, macOS 13 or later, about 8 GB of free space, <a href="https://brew.sh">Homebrew</a>, Apple’s command line tools and a Claude account.</p>
       </div>
       <ol>
@@ -113,6 +126,8 @@ cd furball
   .say { max-width: 41rem; margin-top: clamp(2.5rem, 9svh, 6.5rem); }
   h1 { font-size: clamp(2.9rem, 6.1vw, 5.6rem); line-height: 0.96; letter-spacing: -0.035em; }
   .say p { max-width: 33rem; margin: 1.5rem 0 1.7rem; font-size: 1.3125rem; line-height: 1.45; }
+  .say .ways { display: flex; align-items: center; gap: 1.5rem; margin: 0; font-size: 1.1875rem; }
+  .ways a:not(.button) { font-weight: 600; }
   .shore { position: absolute; z-index: -1; right: max(var(--side), 7vw); bottom: 25%; }
   .shore :global(.furball) { --size: min(37vw, 58svh); }
   .deck { margin-top: auto; padding-top: 3rem; }
@@ -133,8 +148,10 @@ cd furball
   .rust { grid-column: span 7; background: var(--rust); }
   .rust h3 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); line-height: 1; letter-spacing: -0.03em; }
   .amber { grid-column: span 5; background: var(--amber); color: #1f1a14; }
-  .moss { grid-column: span 5; background: var(--moss); }
-  .paper { grid-column: span 7; background: var(--paper); color: var(--ink); }
+  .amber h3 { font-size: 2.2rem; }
+  .moss { grid-column: span 4; background: var(--moss); }
+  .lake { grid-column: span 3; background: var(--deep); }
+  .paper { grid-column: span 5; background: var(--paper); color: var(--ink); }
   .rust, .amber { min-height: 21rem; }
 
   .know { margin-top: clamp(4.5rem, 10vw, 9rem); padding-block: clamp(4.5rem, 9vw, 8rem); background: var(--deep); }
@@ -166,7 +183,7 @@ cd furball
     .shore :global(.furball) { --size: min(68vw, 20rem); }
     .deck { padding-top: 3.2rem; }
     .screen > div, .know dl, .get { grid-template-columns: minmax(0, 1fr); }
-    article.rust, article.amber, article.moss, article.paper { grid-column: 1 / -1; min-height: 0; padding: 1.6rem; }
+    article.rust, article.amber, article.moss, article.lake, article.paper { grid-column: 1 / -1; min-height: 0; padding: 1.6rem; }
   }
 </style>
 

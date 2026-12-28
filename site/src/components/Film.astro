@@ -1,0 +1,68 @@
+---
+import { getImage } from "astro:assets";
+import poster from "../assets/film.jpg";
+
+const still = await getImage({ src: poster, width: 1600, format: "webp", quality: 80 });
+const parts = [
+  { at: 0, name: "You ask", text: "Ana wrote about Saturday. One sentence hands over the rest." },
+  { at: 10.5, name: "It reads her message", text: "It opens the chat app and finds what she’d like: tiles and old maps." },
+  { at: 17.8, name: "It searches the web", text: "Click the small picture to watch. It finds out that the tile museum is closed, and looks for another." },
+  { at: 34.1, name: "It writes back", text: "The answer is typed into the chat, and stays there unsent." },
+  { at: 43.5, name: "You say yes", text: "It shows you the message, and waits for your click before it sends." },
+  { at: 57.1, name: "The plan is ready", text: "One page with times, prices and addresses. The tile pattern was its own idea." },
+];
+---
+<div class="film">
+  <video src="/furball.mp4" controls muted playsinline preload="none" width="1600" height="1000" poster={still.src} aria-label="Furball answers a friend’s message, from reading it to a finished plan. The video has no sound."></video>
+  <ol>
+    {parts.map((p) => <li><button type="button" data-at={p.at}><b>{p.name}</b><span>{p.text}</span></button></li>)}
+  </ol>
+</div>
+
+<style>
+  .film { margin-top: 3rem; }
+  video { display: block; width: 100%; height: auto; border-radius: 0.9rem; background: var(--deep); box-shadow: 0 2.5rem 5rem rgb(5 25 34 / 0.45); }
+  ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem 1rem; padding: 0; margin: 1.6rem -1rem 0; list-style: none; }
+  button { width: 100%; height: 100%; padding: 0.9rem 1rem; border: 0; border-radius: 1rem; background: none; text-align: left; vertical-align: top; }
+  button:hover { background: rgb(17 54 68 / 0.55); }
+  button[aria-current] { background: var(--deep); }
+  li { display: flex; }
+  button { display: flex; flex-direction: column; justify-content: flex-start; }
+  b { font: 600 1.25rem/1.25 var(--display); }
+  button[aria-current] b { color: var(--amber); }
+  span { margin-top: 0.25rem; font-size: 1.0625rem; line-height: 1.45; color: #d3dfe2; }
+  @media (max-width: 800px) { ol { grid-template-columns: 1fr; gap: 0; } }
+</style>
+
+<script>
+  const film = document.querySelector<HTMLVideoElement>(".film video")!;
+  const parts = [...document.querySelectorAll<HTMLButtonElement>(".film button")];
+  const start = (b: HTMLButtonElement) => Number(b.dataset.at);
+
+  // Safari, and jumping ahead anywhere, need a host that can send part of a file.
+  // Where the host can't, the whole film is fetched first.
+  let ready: Promise<void> | undefined;
+  const prepare = () => (ready ??= (async () => {
+    const stop = new AbortController();
+    const part = await fetch(film.src, { headers: { Range: "bytes=0-1" }, signal: stop.signal });
+    if (part.status === 206) return;
+    if (!part.ok) { stop.abort(); throw new Error(`film: ${part.status}`); }
+    film.src = URL.createObjectURL(new Blob([await part.arrayBuffer()], { type: "video/mp4" }));
+  })().catch(() => { ready = undefined; }));
+  const play = async (at?: number) => {
+    await prepare();
+    if (film.readyState < 1) {
+      const known = new Promise((done) => film.addEventListener("loadedmetadata", done, { once: true }));
+      film.load();
+      await known;
+    }
+    if (at !== undefined) film.currentTime = at;
+    await film.play().catch(() => {});
+  };
+  parts.forEach((b) => b.addEventListener("click", () => play(start(b))));
+  film.addEventListener("play", () => { if (!ready) play(); });
+  film.addEventListener("timeupdate", () => {
+    const now = parts.filter((b) => start(b) <= film.currentTime + 0.1).at(-1);
+    parts.forEach((b) => (b === now ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+  });
+</script>
