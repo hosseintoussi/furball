@@ -1,0 +1,5 @@
+#!/bin/bash
+# The reader for papers, light by day and dark at night, whoever opens it
+C=~/.config/zathura
+[ "$(cat "$XDG_RUNTIME_DIR/furball-theme" 2>/dev/null)" = Furball-Day ] && C=~/.config/zathura-day
+GTK_THEME=Adwaita exec /usr/bin/zathura --config-dir "$C" "$@"

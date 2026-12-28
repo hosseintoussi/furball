@@ -1,0 +1,86 @@
+/* INK, PAPER and LIVE are filled in by deck.py, for day or night. LIVE is one thing only: Claude is at work. */
+#band, #band box, #band scrolledwindow, #band viewport { background-color: rgb(RAISED); color: rgb(INK); }
+#band > box { border: 1px solid rgba(INK,0.22); border-radius: 28px; }
+#band #line { border: none; }
+#band #rule { min-height: 13px; }
+#band #head { font: 500 17px "Hanken Grotesk"; color: rgba(INK,0.72); margin: 12px 48px 0 48px; }
+#band #answer { font: 400 22px "Hanken Grotesk"; color: rgb(INK); margin: 10px 0 6px 48px; }
+#band #about { font: 400 20px "Hanken Grotesk"; color: rgba(INK,0.8); margin: 6px 48px 0 48px; }
+#band #hint { font: 500 15px "Hanken Grotesk"; color: rgba(INK,0.70); margin: 4px 48px 18px 48px; }
+#band #entry, #band #entry text { font: 400 26px "Hanken Grotesk"; background: transparent; color: rgb(INK); caret-color: rgb(LIVE); }
+#band #entry selection { background-color: rgba(INK,0.85); color: rgb(PAPER); }
+#band #field { margin: 6px 48px 0 48px; background: transparent; }
+#band #given { margin: 12px 72px 2px 48px; }
+#band #ghost { font: 400 26px "Hanken Grotesk"; color: rgba(INK,0.45); margin: 0; }
+#band #tools { margin: 18px 48px 10px 0; }
+
+/* Answers: scrollable, selectable text */
+#reader, #reader viewport, #reader box:not(#line), #reader grid, #reader label { background: none; background-color: transparent; border: none; box-shadow: none; }
+#reading { font: 400 21px "Hanken Grotesk"; color: rgb(INK); background: transparent; }
+#reading selection, #lead selection, #cell selection, #source selection, #you selection { background-color: rgba(INK,0.85); color: rgb(PAPER); }
+#reading link, #lead link, #cell link { color: rgb(TINT); text-decoration: underline; }
+#reader scrollbar { background: transparent; border: none; }
+#reader scrollbar trough { background: rgba(INK,0.07); border: none; border-radius: 4px; min-width: 6px; }
+#reader scrollbar slider { background: rgba(INK,0.34); border: none; border-radius: 4px; min-width: 6px; min-height: 48px; margin: 0; }
+#reader scrollbar slider:hover { background: rgba(INK,0.7); }
+#reader undershoot.top, #reader undershoot.bottom { background-image: none; }
+#lead { font: 500 28px "Bricolage Grotesque"; color: rgb(INK); }
+#bullet { font: 400 21px "Hanken Grotesk"; color: rgba(INK,0.6); }
+#source, #source link { font: 400 18px "Hanken Grotesk"; color: rgb(TINT); }
+#cell { font: 400 19px "Hanken Grotesk"; color: rgb(INK); padding: 11px 28px 11px 0; }
+#cell-head { font: 600 16px "Hanken Grotesk"; color: rgba(INK,0.72); padding: 0 28px 9px 0; }
+#reader #line { background-color: rgba(INK,0.13); min-height: 1px; }
+#caption { font: 400 16px "Hanken Grotesk"; color: rgba(INK,0.72); }
+#reader box#draft { background-color: rgba(INK,0.05); border-radius: 16px; padding: 18px 22px 18px 24px; }
+/* One kind of button. The filled one is what Enter, or most people, would choose. */
+#tool, #file, #choice { font: 600 16px "Hanken Grotesk"; color: rgb(INK); background: rgba(INK,0.105); border: none; border-radius: 21px;
+  box-shadow: none; text-shadow: none; padding: 9px 18px; min-height: 22px; }
+#choice { color: rgb(PAPER); background: rgb(INK); }
+#tool:hover, #file:hover { background: rgba(INK,0.16); }
+#choice:hover { background: rgba(INK,0.84); }
+#more { font: 600 17px "Hanken Grotesk"; color: rgb(TINT); background: transparent; border: none; box-shadow: none; text-shadow: none; padding: 0; margin: 0 0 20px 0; min-height: 24px; }
+#more:hover { color: rgb(INK); }
+#shut { font: 600 21px "Hanken Grotesk"; color: rgba(INK,0.62); background: transparent; border: none; border-radius: 21px; box-shadow: none; text-shadow: none; padding: 5px 0; min-width: 40px; min-height: 30px; }
+#shut:hover { color: rgb(INK); background: rgba(INK,0.10); }
+#question { font: 600 20px "Hanken Grotesk"; color: rgb(INK); margin: 0 0 12px 0; }
+#band #choices { margin: 8px 48px 24px 48px; }
+
+/* Reminders */
+#cards, #cards box { background: none; background-color: rgb(PAPER); }
+#card { background-color: rgb(RAISED); border: 2px solid rgba(TINT,0.75); border-radius: 24px; padding: 20px 26px 22px 26px; }
+#card-when { font: 600 16px "Hanken Grotesk"; color: rgba(INK,0.76); }
+#card-title { font: 500 26px "Bricolage Grotesque"; color: rgb(INK); margin: 6px 0 16px 0; }
+
+#panel, #panel box { background: none; background-color: rgb(RAISED); }
+#panel #sheet { border: 2px solid rgba(INK,0.30); border-radius: 28px; padding: 34px 44px 38px 44px; }
+
+/* The conversation */
+#you { font: 400 20px "Hanken Grotesk"; color: rgba(INK,0.82); }
+#who { font: 600 16px "Hanken Grotesk"; color: rgba(INK,0.62); }
+#band #later { margin: 0 48px 22px 48px; }
+
+/* Boxes to tick */
+#box, #ticked { border: 2px solid rgba(INK,0.45); border-radius: 7px; background: transparent; padding: 0; min-width: 20px; min-height: 20px; box-shadow: none; }
+#box:hover { border-color: rgb(INK); background: rgba(INK,0.10); }
+#ticked { background: rgb(TINT); border-color: rgb(TINT); }
+#mark { font: 700 15px "Hanken Grotesk", "DejaVu Sans"; color: rgb(PAPER); }
+
+#plain, box#plain { background: none; background-color: transparent; }
+
+/* What to put beside the window in front */
+#choices-menu { background-color: rgb(RAISED); border: 1px solid rgba(INK,0.18); border-radius: 14px; padding: 8px; }
+#choices-menu menuitem { font: 500 18px "Hanken Grotesk"; color: rgb(INK); padding: 11px 20px; min-width: 200px; }
+#choices-menu menuitem box, #choices-menu menuitem label { background: none; background-color: transparent; color: rgb(INK); }
+#choices-menu menuitem:hover { background-color: rgba(INK,0.09); color: rgb(INK); }
+
+/* an answer that would not fit otherwise */
+.tight #reading { font-size: 19px; }
+.tight #lead { font-size: 25px; }
+.tight #cell { font-size: 18px; padding-top: 6px; padding-bottom: 6px; }
+.tight #cell-head { font-size: 15px; padding-bottom: 5px; }
+#reader .tight box#draft { padding: 13px 20px; }
+.tight #bullet { font-size: 19px; }
+
+/* in the evening: buttons that stand on the view itself */
+.onsky #tool { background: rgba(255,250,240,0.88); }
+.onsky #tool:hover { background: rgb(255,250,240); }

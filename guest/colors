@@ -1,0 +1,7 @@
+#!/bin/bash
+# Prints the escape codes that put a terminal in Furball's colors. Argument: cursor color.
+printf '\e]10;#dfe2e6\a\e]11;#000000\a\e]12;%s\a' "${1:-#ffffff}"
+i=0
+for c in 17191c f0706a 8fd4a4 e3c98b 86b9f5 c3a6f0 84d3df c9ccd1 5a5f66 ff8f8a a9e3ba f0dba6 a5cdfa d6c0f7 a3e2ec f3f4f6; do
+  printf '\e]4;%d;#%s\a' $i $c; i=$((i + 1))
+done

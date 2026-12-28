@@ -1,0 +1,44 @@
+# Documents: just the page on black
+set guioptions ""
+set default-bg "#18151a"
+set default-fg "#eceef0"
+set statusbar-bg "#14171d"
+set page-padding 14
+set database null
+set adjust-open "best-fit"
+set scroll-page-aware true
+set scroll-step 90
+set zoom-step 12
+set window-title-basename true
+set selection-clipboard clipboard
+set font "Hanken Grotesk 12"
+map <Esc> quit
+map <F9> adjust_window width
+set render-loading-bg "#18151a"
+set render-loading-fg "#eceef0"
+# words typed here by mistake must not turn, close or search the page
+unmap r
+unmap a
+unmap s
+unmap d
+unmap f
+unmap F
+unmap c
+unmap m
+unmap i
+unmap o
+unmap p
+unmap q
+unmap R
+unmap P
+unmap D
+unmap G
+unmap J
+unmap K
+unmap H
+unmap L
+unmap n
+unmap N
+unmap :
+unmap /
+unmap ?

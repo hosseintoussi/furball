@@ -1,0 +1,11 @@
+#!/bin/bash
+# Web pages open in the browser, and the browser comes to the front, also when it stands on another desk
+case $1 in
+  http://*|https://*)
+    setsid chromium "$1" > /dev/null 2>&1 < /dev/null &
+    for _ in 1 2 3 4 5 6; do
+      sleep 0.5
+      i3-msg '[class="^Chromium$"] focus' 2> /dev/null | grep -q '"success":true' && break
+    done ;;
+  *) exec /usr/bin/xdg-open "$@" ;;
+esac

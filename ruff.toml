@@ -1,0 +1,10 @@
+# python -m ruff check guest tests
+target-version = "py313"
+line-length = 200
+preview = true
+
+[lint]
+select = ["F", "E9", "E30", "I"]
+
+[lint.isort]
+known-first-party = ["apps", "art", "ask", "assistant", "face", "tiling", "tongue", "usage", "watch", "weather"]

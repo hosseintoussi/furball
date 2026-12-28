@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+.ruff_cache/
+.venv/
+
+# Made by app/build.sh, sender/build.sh and ./furball
+app/build/
+app/.cache/
+sender/Furball.app/
+.notices.pid
+
+# Working files that stay on one computer
+/backgrounds/
+/backups/
+/designs/
+
+# Never: accounts and keys
+.env*
+*.pem
+*.p12
+*.key
+.claude/

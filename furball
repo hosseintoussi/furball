@@ -1,0 +1,111 @@
+#!/bin/bash
+# Control the Furball VM from your Mac.
+set -euo pipefail
+cd "$(dirname "$0")"
+VM=furball
+BASE=furball-clean
+
+exists()  { limactl list -q 2>/dev/null | grep -qx "$1"; }
+running() { [ "$(limactl list --format '{{.Status}}' "$VM" 2>/dev/null)" = Running ]; }
+start()   { exists "$VM" || { echo "No VM yet. Run: ./furball build" >&2; exit 1; }
+            running || limactl start --tty=false "$VM"; }
+# Reminders and finished work also show up as Mac notifications while the VM runs.
+notify()  { kill -0 "$(cat .notices.pid 2>/dev/null)" 2>/dev/null && return
+            nohup "$PWD/furball" notices >/dev/null 2>&1 & echo $! > .notices.pid; }
+# Under Furball's own name and icon, once sender/Furball.app has been made
+say()     { if [ -d sender/Furball.app ]; then open -n -g -a "$PWD/sender/Furball.app" --args --notify "$1" "$2" "${3:-}"
+            else osascript -e 'on run a' -e 'display notification (item 2 of a) with title (item 1 of a)' -e 'end run' "$1" "$2"; fi; }
+vm()      { limactl shell --workdir /home/claude "$VM" "$@"; }
+
+case "${1:-help}" in
+  build)    # create the VM, or re-apply the setup to an existing one
+    exists "$VM" || limactl create --tty=false --name="$VM" furball.yaml
+    start
+    vm rm -rf /home/claude/.furball-setup
+    limactl copy --backend=scp -r guest "$VM":/home/claude/.furball-setup
+    # paper and inches or centimetres as on this Mac
+    case "$(defaults read -g AppleLocale 2>/dev/null)" in *rg=us*|*_US|*_CA) loc=en-US ;; *) loc=en-GB ;; esac
+    [ -d sender/Furball.app ] && [ sender/Furball.app -nt sender/Sender.swift ] || ./sender/build.sh || echo "Notifications will come under the name of Script Editor." >&2
+    vm env FURBALL_LOCALE="$loc" bash /home/claude/.furball-setup/setup.sh ;;
+  start)    start; notify ;;   # with notifications and files for this Mac
+  stop)     limactl stop "$VM" ;;
+  kill)     limactl stop --force "$VM" ;;
+  claude)   # the resident Claude, or a separate one if given arguments
+            shift; start
+            if [ $# -eq 0 ]; then vm tmux -L furball attach -t claude
+            else vm bash -lc 'cd ~/work && exec claude "$@"' claude "$@"; fi ;;
+  ask)      shift; [ $# -gt 0 ] || { echo 'Usage: ./furball ask "what you want done"' >&2; exit 1; }
+            start; vm ask --wait "$*" ;;   # Ctrl+C stops waiting, not the job
+  shell)    start; vm bash -l ;;
+  open|watch) start
+            echo "Desktop password: $(vm cat /home/claude/.config/tigervnc/plain)"
+            notify
+            open vnc://127.0.0.1:5901 ;;
+  notices)  # runs in the background; started by "open"
+            set +e; gone=0  # one failure must not end it: only a computer that stays off does
+            while [ $gone -lt 12 ]; do
+              if running; then gone=0; else gone=$((gone + 1)); sleep 5; continue; fi
+              vm ask --notices 2>/dev/null </dev/null | while IFS=$'\t' read -r title text file id; do
+                "$PWD/furball" notice "$title" "$text" "$file" "$id" </dev/null >/dev/null 2>&1 &  # a program of its own: always the current version, and a slow one holds up nothing
+              done
+              sleep 5
+            done ;;
+  notice)   # one thing to tell the user, or to do here: title, text, file, id
+            set +e; title=${2:-} text=${3:-} file=${4:-} id=${5:-}
+            ok=yes
+            if [[ "$file" == dates:* ]]; then [ -z "$id" ] || vm ask --arrived "$id" no </dev/null >/dev/null 2>&1; exit 0; fi  # only the Mac app can do that
+            if [ "$file" = choose: ]; then  # the user picks, here on the Mac, what Claude may have
+              exec "$PWD/furball" give
+            elif [[ "$file" == mailto:* ]]; then open -- "$file" || ok=no   # a draft, to read and send by hand
+            elif [ -n "$file" ]; then  # copied under its own name, never over another file, and never opened
+              dir=~/Downloads/Furball; mkdir -p "$dir"
+              name=$(basename -- "$file" | tr -d '/\000-\037' | sed 's/^\.*//'); to="$dir/${name:-file}"; n=2
+              while [ -e "$to" ] || [ -L "$to" ]; do to="$dir/$n ${name:-file}"; n=$((n + 1)); done
+              vm head -c 200000000 -- "$file" > "$to" 2>/dev/null </dev/null && [ -s "$to" ] \
+                && xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Furball;" "$to" \
+                || { rm -f "$to"; title="That file couldn’t be copied"; ok=no; }
+              [ "$title" = Print ] && [[ "$to" == *.pdf ]] && { open -a Preview -- "$to"; title="Ready to print in Preview"; }
+              [ "$title" = Share ] && [ $ok = yes ] && { open -R -- "$to"; title="Share it from here"; }  # they press Print there
+            fi
+            [ -z "$id" ] || vm ask --arrived "$id" $([ $ok = yes ] || echo no) </dev/null >/dev/null 2>&1
+            [ $ok = yes ] && [ -n "${to:-}" ] && text=$(basename -- "$to") || to=""
+            say "$title" "$text" "$to"
+            ;;
+  give)     # give Claude files from this Mac: the ones named, or those you pick
+            shift; start
+            if [ $# -eq 0 ]; then
+              while IFS= read -r f; do [ -n "$f" ] && set -- "$@" "$f"; done < <(if [ -d sender/Furball.app ]; then exec sender/Furball.app/Contents/MacOS/Furball --choose 2>/dev/null; fi
+                osascript -e 'set out to ""' -e 'repeat with f in (choose file with prompt "Give to Furball" with multiple selections allowed)' \
+                -e 'set out to out & POSIX path of f & linefeed' -e 'end repeat' -e 'out' 2>/dev/null)
+            fi
+            [ $# -gt 0 ] || exit 0
+            there=()
+            for f; do there+=("$(vm sh -c 'n="$1"; t="$HOME/work/$n"; i=2; while [ -e "$t" ]; do t="$HOME/work/$i $n"; i=$((i+1)); done; cat > "$t" && printf %s "$t"' sh "$(basename -- "$f")" < "$f")"); done
+            vm env DISPLAY=:1 ask --file "${there[@]}" ;;
+  status)   limactl list "$VM"; running && vm df -h / ;;
+  save)     # keep the current state as the clean copy
+    if exists "$BASE"; then
+      read -r -p "Replace the existing clean copy? [y/N] " a; [ "$a" = y ] || exit 1
+      limactl delete --force "$BASE"
+    fi
+    limactl stop "$VM" 2>/dev/null || true
+    limactl clone --tty=false "$VM" "$BASE"; start ;;
+  reset)    # throw away the VM and return to the clean copy
+    exists "$BASE" || { echo "No clean copy. Run: ./furball save" >&2; exit 1; }
+    read -r -p "Delete everything in the VM since the last save? [y/N] " a; [ "$a" = y ] || exit 1
+    limactl delete --force "$VM"
+    limactl clone --tty=false "$BASE" "$VM"; start ;;
+  *) cat <<'E'
+./furball build          create or update the VM
+./furball open           show the desktop; reminders also appear as Mac notifications
+./furball ask "..."      ask Furball from this Mac, and get the answer here
+./furball give [files]   give Furball files from this Mac
+./furball claude         join the same conversation in this Mac terminal
+./furball shell          open a terminal in the VM
+./furball start | stop | status
+./furball kill           stop everything immediately
+./furball save           keep the current state as the clean copy
+./furball reset          return to the clean copy
+E
+  ;;
+esac

@@ -1,0 +1,4 @@
+#!/bin/bash
+# The full conversation: joins the resident Claude, with the cursor in Claude's color.
+/opt/furball/colors '#ff6b2b'
+exec tmux -L "${FURBALL_TMUX:-furball}" attach -t claude

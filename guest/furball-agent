@@ -1,0 +1,23 @@
+#!/bin/bash
+# Keeps the resident Claude alive. Restarts pick up the same conversation.
+# With --session-id or --resume and an id: the conversation of a routine, which ends when it is put away.
+cd ~/work
+export DISPLAY=:1
+if [ $# = 2 ]; then
+  export FURBALL_AGENT=routine
+  (while sleep 60; do ask --rest; done) & resting=$!
+  trap 'kill $resting' EXIT
+  claude "$1" "$2"
+  ask --gone
+  exit
+fi
+export FURBALL_AGENT=1
+while true; do
+  started=$SECONDS
+  ask --reset-state
+  ask --lighten
+  talk=$(cat ~/.local/state/furball/conversation 2>/dev/null)
+  # it exits at once when there is no conversation yet
+  if [ -n "$talk" ]; then claude --resume "$talk"; else claude --continue; fi || { [ $((SECONDS - started)) -lt 10 ] && claude; }
+  sleep 1
+done

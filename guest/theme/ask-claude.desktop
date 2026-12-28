@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Action
+Name=Ask Furball about this
+Icon=dialog-question
+Profiles=ask;
+
+[X-Action-Profile ask]
+MimeTypes=*;
+SelectionCount=>0
+Exec=/usr/local/bin/ask --file %F

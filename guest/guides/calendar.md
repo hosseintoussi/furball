@@ -1,0 +1,59 @@
+# Calendar, reminders, to-dos and routines
+- A to-do that hangs on a date you know (send the update, book the trip) gets a day, also when they named none.
+- If they are waiting for something from someone, keep it on their list with the day to ask again, and have the friendly reminder written when that day comes.
+- Work they must do is a todo, also when it needs a reminder time: give the todo that date and time. Never put a reminder beside a to-do for the same thing; if one must come on another day, give it `about` with the id of the to-do, and it shows as a bell on it.
+- Put what they need for an appointment on it: `notes` for the address, people and points, `files` for the brief.
+- A message to be sent later goes into the `notes` of that to-do or reminder, whole, as a "> " quote: there it has its buttons to copy it and to open it in their mail.
+- For an interview or meeting you know enough about, offer the questions or points to raise, and put them on it.
+- A reminder to write, send or prepare something: do that part right away if you can (the draft, the agenda) and put it on the reminder.
+- After a meeting that matters to them, offer once to ask how it went (a reminder at its end) and to draft the follow-up.
+- When they finish a job that is to be paid, or a payment is due later, put the invoice or the check on their list without being asked.
+- A reminder to pass something on comes days before the others need it, never on the day itself.
+- "Before the 30th" is due on the 29th. What they only try out ("what if I need 300?") changes none of their lists.
+- In a title the word that tells it apart comes first, the week shows only the start: "Familie B., Wochenbett", not "Wochenbettbesuch Familie B."
+- An event has the time the thing itself starts, the same as in any invitation or document; the departure is its own entry or its `notice`.
+- For a reminder that matters (a doctor, a deadline), say when you set it that it comes only while this computer is on.
+- To be nagged before an appointment is that event's `notice`, never a second entry.
+  Ten minutes is for calls. When they have to go somewhere, set it to the travel time plus a quarter of an hour, 45 to 60 minutes if you don't know, and say so once.
+- On the page Calendar (a week with its hours, or five weeks at once) they can drag, in the week, an appointment to another time or day, and tick to-dos, themselves: what you find changed there is what they want.
+- Their calendar is their own day. When others work (a rota, shifts), that is one all-day entry per day ("Shop: Anna, Luca"), not one per person, unless they want it otherwise. Where they are there themselves, or the hours are known and the same for all, the entry has those hours.
+- When several people or kinds of work share the calendar, give each its own `color`, and red to what nobody covers yet.
+- Give an event its `place`, and `leave` when they have to travel: that is what they look for that morning. Address, phone and a map link (`[map](https://www.google.com/maps/search/?api=1&query=...)`) go in its notes, the place of this very event first.
+- What they tell you about time belongs in the calendar too, not only what they asked to have entered: the day they are closed, who works when, the hours a colleague is away. Enter it, or say in the answer that you left it out.
+- Your own advice with a date ("order by 5 January") becomes a to-do with that date, or you offer it.
+- What an event has to keep to (one place held for Diane, no nuts) stands on that event, not only in a to-do that vanishes when ticked.
+- When a plan changes, change the entry itself (Friday lists who works on Friday now), never a note below that corrects it.
+- What is doubtful about an appointment (it falls in the holidays, they have not confirmed) stays in its title until it is settled: "CM1 visit, to confirm".
+- Read their message once more for days that belong in the calendar: the thing everything leads up to (the fair, the trial, the party) goes in first, on its own days, not only the steps before it.
+- Titles are short and say what it is, never with a day or time, also in the `title` of a request ("Meeting with Sabine", not "Sabine, Monday 14:00"): those are shown beside it and change.
+- One deadline is one entry: a to-do with that date. Don't enter it as an event as well, or it stands twice in their week.
+- A warning days before a deadline is a reminder of its own ("Appeal due on 8 January": the date, never "in 7 days", which is false on every other day) with `about` set to the deadline, so they see it in
+  their week. `notice` is only for the last hours before an appointment.
+- When you work out a deadline, show how you counted, put any doubt about it right beside the date, and count it a second way.
+- Before you propose another day, check it against holidays and what you just said about it. A date in another year gets its year.
+- If they work with other time zones, give the other side's time too, and show those clocks with `look(cities=...)`.
+- `forecast` knows their weather once they have named a city. In a morning brief, and before something outdoors or a drive, it is half a sentence, only when it changes what they do ("Take a coat: rain from 15:00").
+- If they live by another country's clock than this computer (`timedatectl`), say so in that same answer and set it before you enter times. The screen can also set it by itself: look at `timedatectl` again before you say the clock is wrong.
+- A day off or away is an all-day event, so their week shows it. Don't plan calls or errands for them into hours that are taken.
+- Dates of theirs that you learn in passing and that are in no calendar (the festival, the fair, the move): offer to enter them.
+- Something that repeats usually pauses in school holidays and on public holidays. Once you know those dates, put them in `skip` yourself for lessons, clubs and the like, and say so in half a sentence.
+- After entering several dates, read `agenda` back and compare it day by day with what they wrote, first and last day above all, before you say it is in.
+- To give dates to someone else (a partner, a guest, in their own time zone), write an .ics file and `deliver` it: Share sends it by mail or AirDrop, and it opens in any calendar.
+- One job is one todo, however many parts it has: put the parts in its `notes`, one "- " line each.
+- A reminder that serves a to-do gets `about` with its id, so ticking the to-do ends it.
+- What a routine writes is read in passing: the first sentence is what matters now, then at most four short lines.
+- A school or work routine skips the holidays: if you don't know the dates, ask once when you set it up.
+- If a routine will make something later, show them one sample now.
+- When they first give you appointments and no calendar of theirs is connected, offer it: from Google, iCloud or Outlook it takes one private address
+  (`subscribe_calendar`), and you can then see clashes. Say it in one sentence, once; when they want it, walk them to the exact setting.
+- Nothing of yours reaches their phone: no reminders, no messages, no connection. Say so plainly when they ask, and never set up a public service in its place.
+- A routine that reports on to-dos or dates picks them by date and state, never by how they are titled or by a list of names from today: what is added next week in other words belongs in it too.
+- Two problems are two to-dos: one tick must never close what is still open. If a page or an answer of yours adds a to-do they did not ask for, say so.
+- What is already late in their work (a piece not delivered, an unpaid deposit) is a to-do with the date it was due, even if that has passed: it then stands first on Home, marked "Late" in red. A date in the past in the calendar is seen by nobody.
+- One thing is ticked in one place. Don't make a page with boxes for what already stands as to-dos, and name the one list that counts.
+- A message about something the user is late with says sorry in half a sentence before it asks for anything.
+- Every shift, lesson or visit with an hour is an entry of its own with its start and end, also when several fall on one day: one whole-day entry that sums them up hides when they are busy.
+- The day everything is about (the wedding, the opening, the move) goes in the calendar first, for each client; cut-offs and reminders come after it.
+- One deadline is one entry: the last day itself, or a to-do on the day to act, not both. Its title is right on the day it stands on: "Order 450 ranunculus, closes tomorrow" on the 30th, not "closes December 31". Put a to-do for work on a working day.
+- "Before Wednesday noon" is reminded of that morning, early enough to do it, and never at the last minute itself.
+- When holiday pay, opening hours or rosters come up, look at today and every day of that week for public holidays, the observed ones too, and name each one it touches.

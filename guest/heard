@@ -1,0 +1,3 @@
+#!/bin/bash
+# dunst runs this for every notification
+exec ask --heard "$DUNST_APP_NAME" "$DUNST_SUMMARY" "$DUNST_BODY"

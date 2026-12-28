@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-terminal" version="1.0">
+  <property name="font-name" type="string" value="JetBrainsMono Nerd Font 10"/>
+  <property name="font-use-system" type="bool" value="false"/>
+  <property name="color-foreground" type="string" value="#dfe2e6"/>
+  <property name="color-background" type="string" value="#000000"/>
+  <property name="color-cursor" type="string" value="#ffffff"/>
+  <property name="color-cursor-foreground" type="string" value="#000000"/>
+  <property name="color-cursor-use-default" type="bool" value="false"/>
+  <property name="color-selection-background" type="string" value="#3a3e45"/>
+  <property name="color-selection-use-default" type="bool" value="false"/>
+  <property name="color-palette" type="string" value="#17191c;#f0706a;#8fd4a4;#e3c98b;#86b9f5;#c3a6f0;#84d3df;#c9ccd1;#5a5f66;#ff8f8a;#a9e3ba;#f0dba6;#a5cdfa;#d6c0f7;#a3e2ec;#f3f4f6"/>
+  <property name="misc-menubar-default" type="bool" value="false"/>
+  <property name="misc-toolbar-default" type="bool" value="false"/>
+  <property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_NONE"/>
+  <property name="scrolling-lines" type="uint" value="10000"/>
+</channel>

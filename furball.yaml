@@ -1,0 +1,35 @@
+# Furball: a small Linux VM that Claude fully controls.
+minimumLimaVersion: 2.3.0
+vmType: vz
+base:
+- template:_images/debian-13
+
+cpus: 4
+memory: 6GiB
+disk: 20GiB   # a cap, not a reservation: space is used only as it fills
+
+user:
+  name: claude
+  comment: Claude
+  home: /home/claude
+
+# Isolation: nothing from the Mac is shared with the VM.
+mounts: []
+ssh:
+  forwardAgent: false
+networkOpts:
+  hostLoopback: false   # the VM can't reach services on the Mac's localhost
+propagateProxyEnv: false
+
+containerd:
+  system: false
+  user: false
+
+# Only the desktop is exposed, and only to this Mac.
+portForwards:
+- guestPort: 5901
+  hostIP: 127.0.0.1
+  hostPort: 5901
+- guestPortRange: [1, 65535]
+  proto: any
+  ignore: true

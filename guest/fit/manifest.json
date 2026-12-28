@@ -1,0 +1,3 @@
+{"manifest_version": 3, "name": "Furball fits", "version": "1.0", "description": "Zooms an app out when its window is narrower than the app can be, and back when there is room. Looks only at widths.",
+ "background": {"service_worker": "zoom.js"},
+ "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["fit.js"], "run_at": "document_idle"}]}

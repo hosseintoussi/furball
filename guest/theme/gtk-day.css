@@ -1,0 +1,23 @@
+/* Furball's apps by day. No orange here: that color is Claude's. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+window, dialog, box, grid, stack, notebook, notebook > header, scrolledwindow, viewport,
+toolbar, menubar, statusbar, headerbar, .background, .titlebar {
+  background-color: #f4f7fa; background-image: none; color: #1a2133; border-color: #d5dde8; box-shadow: none; }
+.view, textview, textview text, iconview, treeview.view, entry, spinbutton {
+  background-color: #ffffff; background-image: none; color: #1a2133; border-color: #d5dde8; }
+textview.view, textview text { font-size: 17px; }
+entry { border-radius: 10px; caret-color: #1a2133; }
+placessidebar, .sidebar, .sidebar treeview.view { background-color: #f4f7fa; color: #1a2133; }
+menu, .menu, .context-menu, popover, popover.background { background-color: #ffffff; color: #1a2133; border: 1px solid #d5dde8; border-radius: 10px; }
+menuitem { border-radius: 6px; }
+menuitem:hover, menubar > menuitem:hover { background-color: #e4ebf3; color: #1a2133; }
+button { background-color: #e4ebf3; background-image: none; color: #1a2133; border: 1px solid transparent; border-radius: 14px; box-shadow: none; text-shadow: none; }
+button:hover { background-color: #d5dde8; }
+button:checked, button.suggested-action { background-color: #3373cc; color: #ffffff; }
+button.flat, toolbar button { background-color: transparent; border-color: transparent; border-radius: 8px; }
+*:selected, text selection, entry selection, .view:selected, treeview.view:selected, iconview:selected { background-color: #3373cc; color: #ffffff; }
+*:disabled { opacity: 0.55; }
+separator { background-color: #d5dde8; }
+scrollbar, scrollbar trough { background-color: transparent; border: none; }
+scrollbar slider { background-color: #a9b6c8; border-radius: 4px; min-width: 6px; min-height: 6px; }
+vte-terminal { padding: 18px; }

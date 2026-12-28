@@ -1,0 +1,27 @@
+[global]
+font = Hanken Grotesk 11
+origin = top-right
+offset = (14, 14)
+width = (300, 520)
+frame_width = 1
+frame_color = "#2c313b"
+corner_radius = 0
+padding = 16
+horizontal_padding = 18
+icon_theme = Papirus-Dark
+enable_recursive_icon_lookup = true
+[heard]
+summary = "*"
+script = /opt/furball/heard
+[urgency_low]
+background = "#14171d"
+foreground = "#8b9096"
+[urgency_normal]
+background = "#14171d"
+foreground = "#e4e6e9"
+timeout = 8
+[urgency_critical]
+background = "#14171d"
+foreground = "#e4e6e9"
+frame_color = "#e4e6e9"
+timeout = 0
