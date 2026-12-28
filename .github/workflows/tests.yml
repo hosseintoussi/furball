@@ -1,0 +1,71 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install ruff==0.17.8
+      - run: ruff check guest tests
+      - run: python tests/clash.py guest/deck.py guest/face/*.py
+      - run: bash -n furball app/build.sh sender/build.sh guest/setup.sh
+
+  tools:  # Claude's tools for the screen, the calendar and the routines, on a real desktop like that in the virtual machine
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install what the tools need
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends tigervnc-standalone-server i3-wm mousepad xdotool maim xclip wmctrl x11-utils \
+            x11-xserver-utils xprintidle dbus dbus-x11 procps sudo tmux jq python3-venv python3-i3ipc python3-xlib python3-holidays \
+            python3-icalendar python3-recurring-ical-events adwaita-icon-theme fonts-dejavu >/dev/null
+          mkdir -p /opt/furball
+          cp -r guest/. /opt/furball/
+          python3 -m venv /opt/furball/venv
+          /opt/furball/venv/bin/pip install -q 'mcp>=1.10,<2' pillow
+          useradd -m claude
+          install -d -o claude -m 700 /run/user/1500
+          install -d -o claude /home/claude/work
+          cp tests/end_to_end.py /tmp/
+      - name: Test them
+        run: |
+          cat > /tmp/run.sh <<'E2'
+          export DISPLAY=:1 XDG_RUNTIME_DIR=/run/user/1500
+          Xtigervnc :1 -geometry 1920x1200 -SecurityTypes None -rfbport -1 -rfbunixpath /run/user/1500/vnc >/tmp/x.log 2>&1 &
+          for _ in $(seq 50); do [ -S /tmp/.X11-unix/X1 ] && break; sleep 0.1; done
+          printf 'font pango:monospace 8\n' > /tmp/i3.conf
+          i3 -c /tmp/i3.conf >/tmp/i3.log 2>&1 &
+          sleep 1
+          cd ~ && /opt/furball/venv/bin/python /tmp/end_to_end.py
+          E2
+          chmod 644 /tmp/run.sh /tmp/end_to_end.py
+          mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+          su claude -c 'dbus-run-session bash /tmp/run.sh'
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: swiftc -typecheck -target arm64-apple-macos13.0 app/{Engine,Remote,Screen,Welcome,main}.swift
+      - run: swiftc -typecheck -target arm64-apple-macos13.0 sender/Sender.swift
+      - run: swiftc -typecheck app/icon.swift
+
+  site:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: site } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+        env: { ASTRO_TELEMETRY_DISABLED: 1 }
