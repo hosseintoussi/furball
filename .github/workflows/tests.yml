@@ -12,11 +12,11 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.13" }
       - run: pip install ruff==0.17.8
-      - run: ruff check guest tests
+      - run: ruff check guest tests evals
       - run: python tests/clash.py guest/deck.py guest/face/*.py
       - run: python -B -m unittest
         working-directory: tests
-      - run: bash -n furball app/build.sh sender/build.sh guest/setup.sh
+      - run: bash -n furball app/build.sh sender/build.sh guest/setup.sh tests/screen.sh evals/run.sh
 
   tools:  # Claude's tools for the screen, the calendar and the routines, on a real desktop like that in the virtual machine
     runs-on: ubuntu-latest

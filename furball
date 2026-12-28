@@ -88,7 +88,7 @@ case "${1:-help}" in
       command -v "$p" >/dev/null && "$p" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null && { python=$p; break; }
     done
     [ -n "$python" ] || { echo "The tests need Python 3.10 or newer: brew install python" >&2; exit 1; }
-    if "$python" -m ruff --version >/dev/null 2>&1; then "$python" -m ruff check -q guest tests || failed=1; fi
+    if "$python" -m ruff --version >/dev/null 2>&1; then "$python" -m ruff check -q guest tests evals || failed=1; fi
     "$python" tests/clash.py guest/deck.py guest/face/*.py || failed=1
     (cd tests && "$python" -B -m unittest) || failed=1
     if [ "${2:-}" != quick ]; then
@@ -100,6 +100,9 @@ case "${1:-help}" in
       fi
     fi
     [ $failed = 0 ] && echo "All good." || { echo "Something is wrong, see above."; exit 1; } ;;
+  eval)     # real requests to a real Claude, in a sealed copy: shows whether it still behaves after a change of its instructions. Uses the Claude plan
+    shift; running || { echo "The evals need the virtual machine: ./furball start" >&2; exit 1; }
+    COPYFILE_DISABLE=1 tar cf - guest evals | vm bash -c 'd=$(mktemp -d); trap "rm -rf $d" EXIT; tar xf - -C "$d" 2>/dev/null; bash "$d/evals/run.sh" "$@"' eval "$@" ;;
   status)   limactl list "$VM"; running && vm df -h / ;;
   save)     # keep the current state as the clean copy
     if exists "$BASE"; then
@@ -122,6 +125,7 @@ case "${1:-help}" in
 ./furball shell          open a terminal in the VM
 ./furball start | stop | status
 ./furball test [quick]   after a change: check the rules, every page and every button
+./furball eval [CASE...] after a change of what Claude is told: does it still behave? Uses your Claude plan
 ./furball kill           stop everything immediately
 ./furball save           keep the current state as the clean copy
 ./furball reset          return to the clean copy

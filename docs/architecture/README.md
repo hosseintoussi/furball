@@ -86,6 +86,6 @@ routines, and a second screen when Claude uses the web.
 | `guest/weather.py`, `guest/usage.py` | The weather outside; how many tokens were used |
 | `guest/fit/` | A small Chromium extension that zooms an app out when its window is too narrow for it |
 | `furball`, `furball.yaml`, `sender/` | The same computer without the Mac app, for development |
-| `tests/`, `site/` | The tests; the website |
+| `tests/`, `evals/`, `site/` | The tests; real requests that show whether Claude behaves; the website |
 
 Installed, all of `guest/` is in `/opt/furball` in the virtual machine.

@@ -65,6 +65,7 @@ To remove everything, quit Furball and delete the app and the folder `~/.furball
 ```sh
 ./furball test                                                                    # after a change: the rules, the conversation, every page and button
 ./furball test quick                                                              # the same without the screen, in seconds
+./furball eval                                                                    # after a change of what Claude is told: does it still behave? Uses your Claude plan
 limactl shell furball /opt/furball/venv/bin/python - < tests/end_to_end.py        # the tools, in the virtual machine
 ```
 

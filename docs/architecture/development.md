@@ -37,6 +37,22 @@ The tests don't cover: how a page looks, whether Claude's answers are good, real
 - A new file in `guest/` must be named in `app/build.sh` and `setup.sh`.
 - With a fixed bug comes a test that fails without the fix.
 
+## Evals
+The tests show that the program works. The evals show whether Claude still behaves in it, after a change of `CLAUDE.md`, a guide, a tool or the model:
+
+```sh
+./furball eval             # all cases; uses your Claude plan
+./furball eval late order  # some of them
+```
+
+Each case in `evals/cases.py` sets a scene, gives a real Claude a request, and then looks at what was saved, sent or asked. Nothing grades the style of an answer. The two websites it uses, a chat and a shop, are
+made up and note every click that counts.
+
+A case runs sealed off (`run.sh`, with `bubblewrap`): made-up data, its own screen, none of your files, no `sudo`, none of the accounts connected to yours, and a network that leads only to Anthropic. It uses Claude's settings as
+`setup.sh` makes them, and the real hooks and tools. What is missing is the deck and the terminal: requests go in through `claude -p`.
+
+Claude doesn't do the same thing every time. One pass is a good sign, not a proof: run a safety case several times before you rely on it. They don't run on GitHub, because they need an account.
+
 ## Trying things without disturbing the real one
 These variables move a part away from the real data:
 
